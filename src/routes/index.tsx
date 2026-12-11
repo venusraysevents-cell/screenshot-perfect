@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FAQ, Features, Footer, Hero, HowItWorks, Navbar } from "@/components/clearcut/SiteSections";
+import { FAQ, Features, Footer, Hero, HowItWorks, Navbar, Pricing } from "@/components/clearcut/SiteSections";
 import { UploadWorkspace } from "@/components/clearcut/UploadWorkspace";
 
 export const Route = createFileRoute("/")({
@@ -15,5 +15,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <div className="app-shell"><Navbar/><main><Hero/><UploadWorkspace/><HowItWorks/><Features/><FAQ/></main><Footer/></div>;
+  return <div className="app-shell"><Navbar/><main><Hero/><UploadWorkspace/><HowItWorks/><Features/><Pricing/><FAQ/></main><Footer/></div>;
 }
