@@ -1,23 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { FAQ, Features, Footer, Hero, HowItWorks, Navbar } from "@/components/clearcut/SiteSections";
+import { UploadWorkspace } from "@/components/clearcut/UploadWorkspace";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "ClearCut AI — Remove image backgrounds" },
+    { name: "description", content: "Remove image backgrounds with AI and download clean, transparent PNG images." },
+    { property: "og:title", content: "ClearCut AI — Remove image backgrounds" },
+    { property: "og:description", content: "Upload an image and get a clean transparent PNG in seconds." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <div className="app-shell"><Navbar/><main><Hero/><UploadWorkspace/><HowItWorks/><Features/><FAQ/></main><Footer/></div>;
 }

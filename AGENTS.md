@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep background-removal network logic in `src/services/backgroundRemoval.ts`; UI components call it so n8n can change without redesign.
+- Configure n8n only with `VITE_N8N_WEBHOOK_URL`; never put processing credentials in browser code.
+- Accept only PNG response bytes, from either binary webhook responses or JSON result URLs, so failures never look successful.
